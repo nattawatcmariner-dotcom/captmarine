@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## CAPT MARINE - SIRE2.0 Readiness Web App
 
-## Getting Started
+AI-assisted preparation system for SIRE2.0 inspection workflows on Oil and Chemical Tankers.
 
-First, run the development server:
+Core features:
+- Bilingual UI (Thai/English) with marine terms preserved in English
+- Vessel creation and Tanker Type selection
+- SIRE2.0 workflow modules: HVPQ, Certificate, Crew Matrix, PIQ, Vessel Photograph, Q88, Pre-SIRE2.0
+- Save Draft at any time with auto-running document number (`CM-000001`, ...)
+- Observation draft panel and copy-ready AI summary text
+- Certificate export to CSV and Excel
+- Supabase-backed storage and database integration
+
+## Tech Stack
+- Next.js 16 (App Router, TypeScript)
+- Supabase (Postgres + Storage)
+- Vercel (deployment)
+- GitHub (source control)
+
+## 1) Local Setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create environment file:
+
+```bash
+copy .env.example .env.local
+```
+
+Fill values in `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+```
+
+Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2) Supabase Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+In Supabase SQL editor, run:
+- `supabase/schema.sql`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a storage bucket named `sire-files` (public or private based on your policy).
 
-## Learn More
+## 3) GitHub Workflow
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git init
+git add .
+git commit -m "Initial CAPT MARINE SIRE2.0 app"
+git branch -M main
+git remote add origin <your-github-repository-url>
+git push -u origin main
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 4) Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Import GitHub repository into Vercel.
+2. Add environment variables from `.env.local` into Vercel Project Settings.
+3. Deploy.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/app/page.tsx`: main entry page
+- `src/components/app-shell.tsx`: all SIRE2.0 module UI and workflow actions
+- `src/app/api/draft/save/route.ts`: Save Draft API with running document number
+- `src/app/api/summary/route.ts`: AI summary generator endpoint
+- `src/app/api/uploads/route.ts`: Supabase Storage uploader endpoint
+- `src/app/api/export/certificates/route.ts`: CSV/Excel export endpoint
+- `src/lib/ai.ts`: rule-based AI checks and summary builder
+- `supabase/schema.sql`: database schema and policies
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Theme Customization
+
+Global theme variables are centralized in:
+- `src/app/globals.css`
+
+Edit `:root` color tokens (`--background`, `--foreground`, `--paper`, `--line`, `--muted`) to change all pages consistently.
+
